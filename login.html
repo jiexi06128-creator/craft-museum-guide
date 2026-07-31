@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="工艺美术馆导游">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>工艺美术馆 · 选择身份</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(180deg, #FDF9F3 0%, #F5EFE5 100%);
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── 容器 ── */
+.wrap {
+  width: 100%; max-width: 420px;
+}
+
+/* ── 顶部标题 ── */
+.top {
+  text-align: center; margin-bottom: 28px;
+}
+.top .museum {
+  display: inline-block; background: #C41E3A;
+  color: white; padding: 6px 18px; border-radius: 18px;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+.top h1 {
+  font-size: 1.6rem; font-weight: 800; color: #3D2618;
+  letter-spacing: 1px; margin-bottom: 6px;
+}
+.top .sub {
+  font-size: 0.85rem; color: #999; letter-spacing: 2px;
+}
+.gold-line {
+  width: 36px; height: 2.5px; background: #C9A84C;
+  margin: 16px auto 0; border-radius: 2px;
+}
+
+/* ── 身份卡片网格 ── */
+.members {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  margin-bottom: 24px;
+}
+.member {
+  background: #FFFFFF;
+  border-radius: 18px;
+  padding: 20px 8px 16px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 12px rgba(92,61,46,0.06);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.member:active { transform: scale(0.94); }
+.member.selected {
+  border-color: #C41E3A;
+  background: #FFFBFC;
+  box-shadow: 0 4px 20px rgba(196,30,58,0.12);
+}
+.member.selected::after {
+  content: '✓';
+  position: absolute; top: 8px; right: 10px;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #C41E3A; color: white;
+  font-size: 0.7rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.member .avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  transition: transform 0.2s;
+}
+.member.selected .avatar { transform: scale(1.08); }
+.member .nickname {
+  font-size: 0.85rem; font-weight: 700; color: #3D2618;
+  letter-spacing: 0.5px;
+}
+.member .role {
+  font-size: 0.65rem; color: #AAA; margin-top: 2px;
+}
+
+/* ── 进入按钮 ── */
+.btn-enter {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 16px; border-radius: 18px;
+  border: none; cursor: pointer;
+  font-size: 1.05rem; font-weight: 700; letter-spacing: 2px;
+  color: white;
+  background: linear-gradient(135deg, #C41E3A 0%, #A01830 100%);
+  box-shadow: 0 6px 22px rgba(196,30,58,0.3);
+  transition: all 0.2s;
+  animation: breathe 2.2s ease-in-out infinite;
+  -webkit-appearance: none;
+}
+.btn-enter:disabled {
+  background: #D5D5D5; box-shadow: none; animation: none;
+  color: #AAA; cursor: not-allowed;
+}
+.btn-enter:not(:disabled):active { transform: scale(0.96); }
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 6px 22px rgba(196,30,58,0.3); }
+  50% { box-shadow: 0 6px 36px rgba(196,30,58,0.5); }
+}
+
+/* ── 底部文字 ── */
+.footnote {
+  text-align: center; margin-top: 18px;
+  font-size: 0.7rem; color: #BBB; letter-spacing: 1px;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- 标题 -->
+  <div class="top">
+    <div class="museum">🏛️ 中国工艺美术馆</div>
+    <h1>谁要来探索？</h1>
+    <div class="sub">选择你的身份，开启非遗之旅</div>
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- 身份选择 -->
+  <div class="members" id="memberList">
+    <!-- JS 渲染 -->
+  </div>
+
+  <!-- 进入按钮 -->
+  <button class="btn-enter" id="btnEnter" disabled onclick="enterGuide()">
+    开始探索 →
+  </button>
+
+  <div class="footnote">上一次登录的人会自动选中 ✨</div>
+</div>
+
+<script>
+const FAMILY = [
+  { id: 'zhao', name: '赵警官', emoji: '👮', role: '安全护航', color: '#2C5F8A' },
+  { id: 'yangmao', name: '羊毛妈妈', emoji: '🧶', role: '温暖担当', color: '#D4856B' },
+  { id: 'tangdou', name: '糖豆子', emoji: '🍬', role: '甜蜜可爱', color: '#E8899E' },
+  { id: 'fudi', name: '福迪', emoji: '🦊', role: '机智担当', color: '#E8943A' },
+  { id: 'qufangyang', name: '去放羊', emoji: '🐑', role: '自由自在', color: '#7BA986' },
+  { id: 'miguo', name: '米果', emoji: '🍎', role: '元气满满', color: '#D44A4A' },
+];
+
+let selectedId = null;
+
+function renderMembers() {
+  const container = document.getElementById('memberList');
+  const lastUser = localStorage.getItem('craftMuseumUser');
+
+  container.innerHTML = FAMILY.map(m => {
+    const isLast = m.id === lastUser;
+    if (isLast) selectedId = m.id;
+    return `
+      <div class="member${isLast ? ' selected' : ''}" data-id="${m.id}"
+           style="--avatar-bg:${m.color}15" onclick="selectMember('${m.id}')">
+        <div class="avatar" style="background:${m.color}18">${m.emoji}</div>
+        <div class="nickname">${m.name}</div>
+        <div class="role">${m.role}</div>
+      </div>
+    `;
+  }).join('');
+
+  // 更新按钮状态
+  const btn = document.getElementById('btnEnter');
+  if (selectedId) {
+    btn.disabled = false;
+    btn.textContent = lastUser ? `欢迎回来，${FAMILY.find(f=>f.id===lastUser).name} →` : '开始探索 →';
+  }
+}
+
+function selectMember(id) {
+  selectedId = id;
+  document.querySelectorAll('.member').forEach(el => {
+    el.classList.toggle('selected', el.dataset.id === id);
+  });
+
+  const m = FAMILY.find(f => f.id === id);
+  const btn = document.getElementById('btnEnter');
+  btn.disabled = false;
+  btn.textContent = `${m.emoji} ${m.name}，开始探索 →`;
+}
+
+function enterGuide() {
+  if (!selectedId) return;
+  const m = FAMILY.find(f => f.id === selectedId);
+  localStorage.setItem('craftMuseumUser', m.id);
+  localStorage.setItem('craftMuseumUserName', m.name);
+  localStorage.setItem('craftMuseumUserEmoji', m.emoji);
+  window.location.href = 'index.html';
+}
+
+// 初始化
+renderMembers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>中国工艺美术馆 · 家庭导游</title>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red: #C41E3A;
+  --red-light: #F9E8EB;
+  --gold: #C9A84C;
+  --gold-light: #FBF3E0;
+  --wood: #5C3D2E;
+  --wood-light: #F5EFE8;
+  --jade: #6B9B7E;
+  --jade-light: #E8F2EC;
+  --ink: #1C1C1C;
+  --ink-secondary: #5A5A5A;
+  --ink-muted: #999;
+  --paper: #FDF9F3;
+  --surface: #FFFFFF;
+  --border: #E8E0D5;
+  --shadow: 0 2px 12px rgba(92, 61, 46, 0.08);
+  --shadow-lg: 0 8px 32px rgba(92, 61, 46, 0.12);
+  --radius: 12px;
+  --radius-lg: 18px;
+  --safe-bottom: env(safe-area-inset-bottom, 16px);
+  --nav-height: 70px;
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: linear-gradient(135deg, var(--red) 0%, #A01830 100%);
+  color: white; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 16px rgba(196,30,58,0.25);
+}
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-icon { font-size: 28px; }
+.header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px; }
+.header-sub { font-size: 0.7rem; opacity: 0.85; font-weight: 400; }
+.header-right { display: flex; gap: 6px; }
+.header-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+  color: white; font-size: 18px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.2s;
+}
+.header-btn:active { background: rgba(255,255,255,0.25); transform: scale(0.92); }
+
+/* ===== MAIN CONTENT ===== */
+.main { padding: 16px 16px calc(var(--nav-height) + var(--safe-bottom) + 24px); max-width: 600px; margin: 0 auto; }
+.page { display: none; animation: fadeSlideIn 0.35s ease; }
+.page.active { display: block; }
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== BOTTOM NAV ===== */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around;
+  padding: 6px 0 var(--safe-bottom);
+  box-shadow: 0 -2px 12px rgba(92,61,46,0.06);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 4px 8px; cursor: pointer; transition: all 0.2s;
+  color: var(--ink-muted); font-size: 0.65rem; font-weight: 500;
+  min-width: 56px; border: none; background: none; -webkit-appearance: none;
+}
+.nav-item .nav-icon { font-size: 22px; line-height: 1; transition: transform 0.2s; }
+.nav-item.active { color: var(--red); }
+.nav-item.active .nav-icon { transform: translateY(-2px); }
+.nav-item:active .nav-icon { transform: scale(0.88); }
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:active { transform: scale(0.985); box-shadow: var(--shadow-lg); }
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.card-icon { font-size: 28px; }
+.card-title { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.card-subtitle { font-size: 0.8rem; color: var(--ink-secondary); margin-top: 2px; }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, var(--wood) 0%, #3D2618 100%);
+  border-radius: var(--radius-lg); padding: 28px 22px; margin-bottom: 16px;
+  color: white; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero::before {
+  content: ''; position: absolute; top: -40px; right: -30px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -30px; left: -20px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(201,168,76,0.08);
+}
+.hero * { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block; background: var(--gold); color: var(--wood);
+  padding: 4px 14px; border-radius: 20px; font-size: 0.75rem;
+  font-weight: 700; margin-bottom: 12px; letter-spacing: 1px;
+}
+.hero h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; letter-spacing: 0.5px; }
+.hero p { font-size: 0.9rem; opacity: 0.85; line-height: 1.5; }
+
+/* ===== STATS ROW ===== */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat-card {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 16px 10px; text-align: center;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.stat-num { font-size: 1.5rem; font-weight: 800; color: var(--red); line-height: 1; }
+.stat-label { font-size: 0.7rem; color: var(--ink-muted); margin-top: 6px; }
+
+/* ===== FEATURE GRID ===== */
+.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.feature-item {
+  background: var(--surface); border-radius: var(--radius);
+  padding: 18px 14px; text-align: center; cursor: pointer;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.feature-item:active { transform: scale(0.95); background: var(--red-light); }
+.feature-emoji { font-size: 36px; margin-bottom: 8px; display: block; }
+.feature-name { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+
+/* ===== FLOOR GUIDE ===== */
+.floor-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  margin-bottom: 12px; overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.floor-header {
+  padding: 16px 18px; display: flex; align-items: center; gap: 12px;
+  cursor: pointer; transition: background 0.2s;
+  -webkit-user-select: none;
+}
+.floor-header:active { background: var(--wood-light); }
+.floor-num {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; font-weight: 800; color: white; flex-shrink: 0;
+}
+.floor-num.f6 { background: var(--jade); }
+.floor-num.f5 { background: var(--red); }
+.floor-num.f4 { background: var(--gold); }
+.floor-num.f2 { background: #8B7355; }
+.floor-num.f1 { background: var(--wood); }
+.floor-info { flex: 1; }
+.floor-name { font-weight: 700; font-size: 0.95rem; }
+.floor-desc { font-size: 0.75rem; color: var(--ink-secondary); margin-top: 2px; }
+.floor-arrow { font-size: 20px; color: var(--ink-muted); transition: transform 0.3s; }
+.floor-card.open .floor-arrow { transform: rotate(180deg); }
+.floor-body { display: none; padding: 0 18px 16px; border-top: 1px solid var(--border); }
+.floor-card.open .floor-body { display: block; }
+.floor-tag {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 0.7rem; font-weight: 600; margin: 4px 4px 4px 0;
+}
+.tag-must { background: var(--red-light); color: var(--red); }
+.tag-good { background: var(--gold-light); color: #8B6914; }
+.tag-tip { background: var(--jade-light); color: var(--jade); }
+
+/* ===== TREASURE CARD ===== */
+.treasure-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.treasure-card::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, transparent 50%, var(--gold-light) 50%);
+  border-radius: 0 0 0 60px;
+}
+.treasure-rank {
+  position: absolute; top: 12px; right: 16px; z-index: 2;
+  font-size: 0.7rem; font-weight: 700; color: var(--gold);
+  background: var(--surface); padding: 4px 10px; border-radius: 10px;
+  border: 1px solid var(--gold);
+}
+.treasure-emoji { font-size: 48px; text-align: center; margin-bottom: 10px; }
+.treasure-name { font-size: 1.1rem; font-weight: 800; text-align: center; margin-bottom: 4px; }
+.treasure-subtitle { font-size: 0.75rem; color: var(--ink-muted); text-align: center; margin-bottom: 12px; }
+.treasure-detail { font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.7; }
+.treasure-fact {
+  margin-top: 12px; padding: 10px 14px; background: var(--wood-light);
+  border-radius: 10px; font-size: 0.8rem; color: var(--wood);
+  display: flex; align-items: flex-start; gap: 8px;
+}
+
+/* ===== QUIZ ===== */
+.quiz-intro {
+  text-align: center; padding: 30px 20px;
+  background: linear-gradient(135deg, var(--jade-light) 0%, var(--gold-light) 100%);
+  border-radius: var(--radius-lg); margin-bottom: 16px;
+}
+.quiz-intro h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.quiz-intro p { font-size: 0.85rem; color: var(--ink-secondary); }
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: 25px;
+  font-size: 0.9rem; font-weight: 700; border: none; cursor: pointer;
+  transition: all 0.2s; letter-spacing: 0.5px;
+  -webkit-appearance: none;
+}
+.btn-primary { background: var(--red); color: white; box-shadow: 0 4px 12px rgba(196,30,58,0.3); }
+.btn-primary:active { transform: scale(0.95); background: #A01830; }
+.btn-outline { background: var(--surface); color: var(--red); border: 2px solid var(--red); }
+.btn-outline:active { background: var(--red-light); }
+.btn-gold { background: var(--gold); color: white; box-shadow: 0 4px 12px rgba(201,168,76,0.3); }
+.btn-gold:active { transform: scale(0.95); }
+
+.quiz-card {
+  background: var(--surface); border-radius: var(--radius-lg);
+  padding: 24px 20px; margin-bottom: 14px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.quiz-progress { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.quiz-progress-bar {
+  flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.quiz-progress-fill { height: 100%; background: var(--red); border-radius: 3px; transition: width 0.3s; }
+.quiz-progress-text { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+.quiz-question { font-size: 1.05rem; font-weight: 700; margin-bottom: 18px; line-height: 1.5; }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-option {
+  padding: 14px 16px; border-radius: var(--radius); border: 2px solid var(--border);
+  background: var(--surface); font-size: 0.9rem; text-align: left; cursor: pointer;
+  transition: all 0.2s; font-weight: 500;
+  -webkit-appearance: none;
+}
+.quiz-option:active { transform: scale(0.98); }
+.quiz-option.correct { border-color: var(--jade); background: var(--jade-light); }
+.quiz-option.wrong { border-color: var(--red); background: var(--red-light); }
+.quiz-option:disabled { pointer-events: none; }
+.quiz-feedback {
+  margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+  font-size: 0.85rem; line-height: 1.6; display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: var(--jade-light); color: #2D5A3D; }
+.quiz-feedback.wrong { background: var(--red-light); color: var(--red); }
+
+.quiz-result { text-align: center; padding: 30px 20px; }
+.quiz-result .score { font-size: 4rem; font-weight: 900; color: var(--red); line-height: 1; }
+.quiz-result .stars { font-size: 2rem; margin: 8px 0 16px; }
+.badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+.badge-item {
+  padding: 14px 8px; border-radius: var(--radius); text-align: center;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.badge-item.earned { border-color: var(--gold); background: var(--gold-light); }
+.badge-emoji { font-size: 28px; }
+.badge-name { font-size: 0.7rem; font-weight: 600; margin-top: 4px; color: var(--ink-secondary); }
+.badge-item.earned .badge-name { color: var(--wood); }
+
+/* ===== CRAFT ENCYCLOPEDIA ===== */
+.craft-tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px;
+  margin-bottom: 14px; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.craft-tabs::-webkit-scrollbar { display: none; }
+.craft-tab {
+  padding: 8px 16px; border-radius: 20px; white-space: nowrap;
+  font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--ink-secondary); transition: all 0.2s;
+  flex-shrink: 0; -webkit-appearance: none;
+}
+.craft-tab.active { background: var(--red); color: white; border-color: var(--red); }
+.craft-tab:active { transform: scale(0.95); }
+.craft-content { display: none; }
+.craft-content.active { display: block; animation: fadeSlideIn 0.3s ease; }
+
+/* ===== INFO ===== */
+.info-section { margin-bottom: 20px; }
+.info-section h3 {
+  font-size: 1rem; font-weight: 700; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.info-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-icon { font-size: 20px; flex-shrink: 0; width: 24px; text-align: center; }
+.info-label { font-weight: 600; color: var(--ink-secondary); min-width: 60px; }
+.route-step {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+}
+.route-num {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--red);
+  color: white; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; flex-shrink: 0;
+}
+.route-arrow { color: var(--ink-muted); font-size: 0.8rem; padding: 0 4px; }
+
+/* ===== TREASURE OF THE DAY ===== */
+.totd {
+  background: linear-gradient(135deg, #FFF9EB 0%, #FFF3D6 100%);
+  border: 2px solid var(--gold); border-radius: var(--radius-lg);
+  padding: 20px; margin-bottom: 16px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.totd::before {
+  content: '✨'; position: absolute; top: 10px; left: 14px; font-size: 24px;
+  animation: sparkle 2s ease-in-out infinite;
+}
+@keyframes sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.3) rotate(10deg); }
+}
+.totd-label { font-size: 0.7rem; font-weight: 700; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+.totd-title { font-size: 1.2rem; font-weight: 800; margin: 6px 0; }
+.totd-desc { font-size: 0.85rem; color: var(--ink-secondary); margin-bottom: 12px; }
+
+/* ===== SEARCH BAR ===== */
+.search-wrap {
+  position: relative; margin-bottom: 14px;
+}
+.search-wrap input {
+  width: 100%; padding: 12px 16px 12px 42px; border-radius: 25px;
+  border: 1.5px solid var(--border); background: var(--surface);
+  font-size: 0.9rem; color: var(--ink); outline: none;
+  transition: border-color 0.2s;
+}
+.search-wrap input:focus { border-color: var(--red); }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 18px; color: var(--ink-muted); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: white; padding: 12px 24px;
+  border-radius: 25px; font-size: 0.85rem; font-weight: 600;
+  z-index: 999; opacity: 0; transition: opacity 0.3s;
+  pointer-events: none; box-shadow: var(--shadow-lg);
+}
+.toast.show { opacity: 1; }
+
+/* ===== DARK MODE ===== */
+body.dark {
+  --paper: #1A1A1A;
+  --surface: #252525;
+  --border: #3A3A3A;
+  --ink: #E8E8E8;
+  --ink-secondary: #B0B0B0;
+  --ink-muted: #777;
+  --wood-light: #3A2D24;
+  --red-light: #3D1A20;
+  --gold-light: #3D3520;
+  --jade-light: #1F3028;
+  --shadow: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.4);
+}
+body.dark .treasure-card::after { background: linear-gradient(135deg, transparent 50%, #3D3520 50%); }
+body.dark .totd { background: linear-gradient(135deg, #2D2518 0%, #252015 100%); }
+body.dark .quiz-intro { background: linear-gradient(135deg, #1F3028 0%, #3D3520 100%); }
+body.dark .btn-outline { background: var(--surface); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <span class="header-icon">🏛️</span>
+    <div>
+      <h1>中国工艺美术馆</h1>
+      <div class="header-sub">家庭导游 · 非遗探索之旅</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <a class="header-btn" href="login.html" title="切换身份" aria-label="切换身份" style="text-decoration:none; font-size:14px;" id="btnUser"></a>
+    <button class="header-btn" id="btnDark" title="深色模式" aria-label="切换深色模式">🌓</button>
+    <button class="header-btn" id="btnShare" title="分享" aria-label="分享">📤</button>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ===== PAGE: HOME ===== -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-badge">🏛️ 国家级审美殿堂</div>
+      <h2>一眼千年<br>匠心之美</h2>
+      <p>馆藏涵盖玉雕、陶瓷、织绣、漆器、金属工艺等十一大门类，四件翡翠国宝被誉为"新中国玉雕巅峰"</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">14</div>
+        <div class="stat-label">个展厅</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">11</div>
+        <div class="stat-label">大工艺门类</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">件翡翠国宝</div>
+      </div>
+    </div>
+
+    <div class="totd" id="totd"></div>
+
+    <div class="feature-grid">
+      <div class="feature-item" onclick="switchPage('floors')">
+        <span class="feature-emoji">🗺️</span>
+        <div class="feature-name">楼层导览</div>
+      </div>
+      <div class="feature-item" onclick="switchPage('treasures')">
+        <span class="feature-emoji">💎</span>
+        <div class="feature-name">镇馆之宝</div>
+      </div>
+      <div class="feature-item" onclick="switchPage('quiz')">
+        <span class="feature-emoji">🎯</span>
+        <div class="feature-name">寻宝挑战</div>
+      </div>
+      <div class="feature-item" onclick="switchPage('crafts')">
+        <span class="feature-emoji">📚</span>
+        <div class="feature-name">工艺百科</div>
+      </div>
+      <div class="feature-item" onclick="switchPage('info')">
+        <span class="feature-emoji">ℹ️</span>
+        <div class="feature-name">实用信息</div>
+      </div>
+      <div class="feature-item" onclick="shareApp()">
+        <span class="feature-emoji">💬</span>
+        <div class="feature-name">分享给家人</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: FLOORS ===== -->
+  <section class="page" id="page-floors">
+    <h2 style="font-size:1.2rem; margin-bottom:4px;">🗺️ 楼层导览</h2>
+    <p style="color:var(--ink-muted); font-size:0.8rem; margin-bottom:14px;">建议从上往下逛，坐直梯直达6层</p>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="floorSearch" placeholder="搜索展厅、展品关键词..." oninput="filterFloors()">
+    </div>
+
+    <div id="floorList">
+      <div class="floor-card" data-floor="6">
+        <div class="floor-header" onclick="toggleFloor(this)">
+          <div class="floor-num f6">6F</div>
+          <div class="floor-info">
+            <div class="floor-name">气象万千 · 非遗保护实践展</div>
+            <div class="floor-desc">大型特展区（13/14展厅）</div>
+          </div>
+          <span class="floor-arrow">▼</span>
+        </div>
+        <div class="floor-body">
+          <p style="font-size:0.85rem; margin-bottom:10px;">600余件非遗展品，是最震撼的打卡楼层：</p>
+          <span class="floor-tag tag-must">必看</span>
+          <span class="floor-tag tag-must">拍照圣地</span>
+          <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:8px;">
+            🪁 <strong>巨型龙凤风筝</strong> — 天花板悬吊，气势恢宏<br>
+            🏮 <strong>花灯长廊</strong> — 沉浸式光影体验<br>
+            🦁 <strong>醒狮头</strong>、<strong>鱼灯</strong> — 民俗打卡热点<br>
+            🎨 马硕山绘瓷艺术、陈玉树古典家具、朱乐耕艺术展等临展
+          </p>
+        </div>
+      </div>
+
+      <div class="floor-card" data-floor="5">
+        <div class="floor-header" onclick="toggleFloor(this)">
+          <div class="floor-num f5">5F</div>
+          <div class="floor-info">
+            <div class="floor-name">文脉华滋 · 中国工艺美术基本陈列</div>
+            <div class="floor-desc">全馆精华所在（7-10展厅）⭐</div>
+          </div>
+          <span class="floor-arrow">▼</span>
+        </div>
+        <div class="floor-body">
+          <p style="font-size:0.85rem; margin-bottom:10px;">700余件顶级工艺品，三大单元：</p>
+          <span class="floor-tag tag-must">镇馆之宝</span>
+          <span class="floor-tag tag-must">翡翠四宝</span>
+          <span class="floor-tag tag-good">预留1小时+</span>
+          <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:8px;">
+            💎 <strong>10展厅C位：翡翠四大国宝</strong><br>
+            &nbsp;&nbsp;&nbsp;《岱岳奇观》《含香聚瑞》《群芳揽胜》《四海腾欢》<br>
+            🗿 天工开物单元 — 古代工艺美术史<br>
+            🏆 大国匠作单元 — 新中国工艺美术成就<br>
+            🏠 美好生活单元 — 工艺美术融入当代生活<br>
+            🖼️ 另有流失海外新疆石窟寺壁画临摹展
+          </p>
+        </div>
+      </div>
+
+      <div class="floor-card" data-floor="4">
+        <div class="floor-header" onclick="toggleFloor(this)">
+          <div class="floor-num f4">4F</div>
+          <div class="floor-info">
+            <div class="floor-name">临时展览区 + 非遗手作体验</div>
+            <div class="floor-desc">互动体验层</div>
+          </div>
+          <span class="floor-arrow">▼</span>
+        </div>
+        <div class="floor-body">
+          <span class="floor-tag tag-good">亲子互动</span>
+          <span class="floor-tag tag-tip">需预约</span>
+          <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:8px;">
+            🎭 <strong>临展</strong>：明清祖容像展、丝路丹青壁画传摹、陕西非遗皮影展、文房四宝展等（主题不定期更新）<br><br>
+            👐 <strong>非遗手作体验课</strong>（4楼活动中心）：<br>
+            &nbsp;&nbsp;• 团扇制作<br>
+            &nbsp;&nbsp;• 凤翔泥塑<br>
+            &nbsp;&nbsp;• 古法制玉<br>
+            &nbsp;&nbsp;• 敦煌壁画临摹<br>
+            &nbsp;&nbsp;• 掐丝珐琅<br>
+            &nbsp;&nbsp;💰 约100-300元/人，需提前在公众号预约
+          </p>
+        </div>
+      </div>
+
+      <div class="floor-card" data-floor="2">
+        <div class="floor-header" onclick="toggleFloor(this)">
+          <div class="floor-num f2">2F</div>
+          <div class="floor-info">
+            <div class="floor-name">出入口大厅 · 服务大厅</div>
+            <div class="floor-desc">入馆起点</div>
+          </div>
+          <span class="floor-arrow">▼</span>
+        </div>
+        <div class="floor-body">
+          <p style="font-size:0.8rem; color:var(--ink-secondary);">
+            🎫 服务台、存包处<br>
+            🎧 自助讲解器租赁（20-30元/台，押金约200元）<br>
+            📍 中央大厅 — 集合出发点<br>
+            🕐 每日10:00、14:00有免费讲解
+          </p>
+        </div>
+      </div>
+
+      <div class="floor-card" data-floor="1">
+        <div class="floor-header" onclick="toggleFloor(this)">
+          <div class="floor-num f1">1F</div>
+          <div class="floor-info">
+            <div class="floor-name">文创店 · 咖啡厅 · 临展厅</div>
+            <div class="floor-desc">参观终点站</div>
+          </div>
+          <span class="floor-arrow">▼</span>
+        </div>
+        <div class="floor-body">
+          <span class="floor-tag tag-good">休息补给</span>
+          <span class="floor-tag tag-tip">盖章打卡</span>
+          <p style="font-size:0.8rem; color:var(--ink-secondary); margin-top:8px;">
+            ☕ 咖啡厅（人均约30元）<br>
+            🛍️ 文创商店 — 精美非遗主题纪念品<br>
+            🖼️ 临展厅 — 中华服饰展、中医药非遗展等<br>
+            📮 <strong>盖章处</strong>：免费章7枚 + 消费满30元可盖文物章约17枚，记得自带本子！<br>
+            🎒 免费寄存处
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="card-header">
+        <span class="card-icon">🚶</span>
+        <div>
+          <div class="card-title">推荐参观路线</div>
+          <div class="card-subtitle">约2-4小时，高效不累</div>
+        </div>
+      </div>
+      <div class="route-step"><span class="route-num">1</span> 东南门入馆 → 2F 存包、租讲解器</div>
+      <div class="route-arrow" style="text-align:center;">⬇️ 直梯直达顶层</div>
+      <div class="route-step"><span class="route-num">2</span> 6F 气象万千（30分钟）拍照打卡</div>
+      <div class="route-step"><span class="route-num">3</span> 5F 文脉华滋（60分钟）沉浸观赏翡翠国宝</div>
+      <div class="route-step"><span class="route-num">4</span> 4F 临展+手作体验（40分钟）亲子互动</div>
+      <div class="route-arrow" style="text-align:center;">⬇️ 电梯下到1层</div>
+      <div class="route-step"><span class="route-num">5</span> 1F 文创店+盖章+咖啡休息（30分钟）</div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: TREASURES ===== -->
+  <section class="page" id="page-treasures">
+    <h2 style="font-size:1.2rem; margin-bottom:4px;">💎 镇馆之宝</h2>
+    <p style="color:var(--ink-muted); font-size:0.8rem; margin-bottom:14px;">这些国宝不容错过，每一件都有故事</p>
+
+    <!-- 翡翠四大国宝 -->
+    <div style="margin-bottom:8px; padding:8px 14px; background:var(--red-light); border-radius:20px; display:inline-block;">
+      <span style="font-weight:700; color:var(--red); font-size:0.8rem;">🏆 翡翠四大国宝 — 5层10展厅C位</span>
+    </div>
+
+    <div class="treasure-card">
+      <div class="treasure-rank">国宝 ①</div>
+      <div class="treasure-emoji">⛰️</div>
+      <div class="treasure-name">岱岳奇观</div>
+      <div class="treasure-subtitle">368公斤翡翠 · 泰山微缩景观</div>
+      <div class="treasure-detail">
+        以整块368公斤翡翠雕琢的泰山全景。玉雕大师们巧妙利用翡翠上的天然红翡，雕刻成一轮冉冉升起的红日，堪称"天人合一"的绝妙之作。山石、松柏、云海、楼阁层层叠叠，气势磅礴。
+      </div>
+      <div class="treasure-fact">
+        <span>💡</span>
+        <span><strong>亲子观察点：</strong>找找那轮"红太阳"在哪里？它是翡翠原石上天然的颜色，不是染上去的哦！</span>
+      </div>
+    </div>
+
+    <div class="treasure-card">
+      <div class="treasure-rank">国宝 ②</div>
+      <div class="treasure-emoji">🌸</div>
+      <div class="treasure-name">群芳揽胜</div>
+      <div class="treasure-subtitle">中国玉器史上最大的花卉作品</div>
+      <div class="treasure-detail">
+        一束由翡翠雕成的繁花，牡丹、菊花、月季争奇斗艳。采用高难度的"掏膛"技艺——在整块翡翠内部掏空雕琢，每一片花瓣都薄如蝉翼，稍有不慎整件作品就会碎裂。
+      </div>
+      <div class="treasure-fact">
+        <span>💡</span>
+        <span><strong>亲子观察点：</strong>数一数花篮里有几种花？猜猜哪种花是中国的国花？</span>
+      </div>
+    </div>
+
+    <div class="treasure-card">
+      <div class="treasure-rank">国宝 ③</div>
+      <div class="treasure-emoji">🏺</div>
+      <div class="treasure-name">含香聚瑞</div>
+      <div class="treasure-subtitle">套料工艺的巨型花薰</div>
+      <div class="treasure-detail">
+        运用"套料工艺"——从一块翡翠中取出内芯，内芯再做成小件，外层雕成镂空花薰。盖、身、座三部分精密扣合，通体布满精美的龙纹和花卉纹饰，是中国玉雕"活链"技艺的巅峰。
+      </div>
+      <div class="treasure-fact">
+        <span>💡</span>
+        <span><strong>亲子观察点：</strong>这件作品的盖子和身体可以分开吗？仔细看连接处的链条——它们是整块玉雕出来的！</span>
+      </div>
+    </div>
+
+    <div class="treasure-card">
+      <div class="treasure-rank">国宝 ④</div>
+      <div class="treasure-emoji">🐉</div>
+      <div class="treasure-name">四海腾欢</div>
+      <div class="treasure-subtitle">九龙屏风 · 翡翠剖片拼接</div>
+      <div class="treasure-detail">
+        将翡翠原石剖成四片，拼接成一面巨大的九龙屏风。九条巨龙在云海中翻腾，气势恢宏。剖片工艺极其惊险——翡翠原石只有一块，剖坏了就再也没有了。
+      </div>
+      <div class="treasure-fact">
+        <span>💡</span>
+        <span><strong>亲子观察点：</strong>屏风上有几条龙？它们都在做什么？哪条龙最大？</span>
+      </div>
+    </div>
+
+    <!-- 更多精品 -->
+    <div style="margin-bottom:8px; padding:8px 14px; background:var(--gold-light); border-radius:20px; display:inline-block; margin-top:8px;">
+      <span style="font-weight:700; color:#8B6914; font-size:0.8rem;">✨ 更多不容错过的精品</span>
+    </div>
+
+    <div class="card">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:0.82rem; line-height:1.6;">
+        <div>🗼 <strong>白玉五行塔</strong><br><span style="color:var(--ink-muted);">440条玉链连接五塔</span></div>
+        <div>🪷 <strong>凤鸟莲花豆</strong><br><span style="color:var(--ink-muted);">战国漆雕 · 2400年</span></div>
+        <div>🦐 <strong>白水牛角雕虾</strong><br><span style="color:var(--ink-muted);">薄如蝉翼的角雕</span></div>
+        <div>🌙 <strong>双面湘绣《望月》</strong><br><span style="color:var(--ink-muted);">正反两面不同画面</span></div>
+        <div>🌸 <strong>牙雕水仙花神</strong><br><span style="color:var(--ink-muted);">象牙雕刻极致精细</span></div>
+        <div>🏮 <strong>红楼十二钗瓷塑</strong><br><span style="color:var(--ink-muted);">瓷都景德镇精品</span></div>
+        <div>🦚 <strong>竹编孔雀</strong><br><span style="color:var(--ink-muted);">巧夺天工的竹丝编织</span></div>
+        <div>🙏 <strong>银花丝白衣大士</strong><br><span style="color:var(--ink-muted);">细如发丝的银丝编织</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE: QUIZ ===== -->
+  <section class="page" id="page-quiz">
+    <h2 style="font-size:1.2rem; margin-bottom:4px;">🎯 寻宝挑战</h2>
+    <p style="color:var(--ink-muted); font-size:0.8rem; margin-bottom:14px;">边逛边答，集齐徽章！适合全家人一起玩</p>
+
+    <div id="quizContainer">
+      <!-- Quiz content rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ===== PAGE: CRAFTS ===== -->
+  <section class="page" id="page-crafts">
+    <h2 style="font-size:1.2rem; margin-bottom:4px;">📚 工艺百科</h2>
+    <p style="color:var(--ink-muted); font-size:0.8rem; margin-bottom:14px;">了解中国传统工艺十一大门类</p>
+
+    <div class="craft-tabs" id="craftTabs"></div>
+    <div id="craftContents"></div>
+  </section>
+
+  <!-- ===== PAGE: INFO ===== -->
+  <section class="page" id="page-info">
+    <h2 style="font-size:1.2rem; margin-bottom:4px;">ℹ️ 实用信息</h2>
+    <p style="color:var(--ink-muted); font-size:0.8rem; margin-bottom:14px;">出行前必读，让游览更从容</p>
+
+    <div class="info-section card">
+      <h3>🕐 开放时间</h3>
+      <div class="info-row">
+        <span class="info-icon">📅</span>
+        <div><span class="info-label">开馆</span> 周二至周日 9:00-17:00</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚫</span>
+        <div><span class="info-label">闭馆</span> 周一（法定节假日除外）</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">⏰</span>
+        <div><span class="info-label">截止</span> 16:00 停止入馆，17:00 清场</div>
+      </div>
+    </div>
+
+    <div class="info-section card">
+      <h3>🎫 预约&门票</h3>
+      <div class="info-row">
+        <span class="info-icon">💰</span>
+        <div><span class="info-label">门票</span> <strong style="color:var(--red);">免费</strong></div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📱</span>
+        <div><span class="info-label">预约</span> 微信公众号 "中国工美馆 中国非遗馆" 提前1-7天实名预约，每天0点放号</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">👨‍👩‍👧</span>
+        <div><span class="info-label">人数</span> 每单最多预约6人，70岁以上免预约</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🔗</span>
+        <div><span class="info-label">联动</span> 可与中国共产党历史展览馆一次预约两馆通逛</div>
+      </div>
+    </div>
+
+    <div class="info-section card">
+      <h3>📍 交通指南</h3>
+      <div class="info-row">
+        <span class="info-icon">🚇</span>
+        <div><span class="info-label">地铁</span> 8号线/15号线 奥林匹克公园站 G口，步行约10分钟</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚌</span>
+        <div><span class="info-label">公交</span> 311/379/419/484路 豹房西站</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚗</span>
+        <div><span class="info-label">停车</span> 馆内无停车场，可停天天中影汇、天虹商场（新奥店）</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚪</span>
+        <div><span class="info-label">入口</span> 东南门进入，凭身份证原件或预约二维码核验</div>
+      </div>
+    </div>
+
+    <div class="info-section card">
+      <h3>📝 游览贴士</h3>
+      <div class="info-row">
+        <span class="info-icon">🎧</span>
+        <div><span class="info-label">讲解</span> 每日10:00、14:00免费讲解；2F可租自助讲解器（20-30元/台）</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🍱</span>
+        <div><span class="info-label">餐饮</span> 仅1F咖啡厅（人均30元），建议自带水零食；馆内免费饮水机</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🪑</span>
+        <div><span class="info-label">休息</span> 4、5层中厅两侧设观众休息区</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📮</span>
+        <div><span class="info-label">盖章</span> 1F文创店，免费章7枚，消费满30可盖文物章约17枚，自带本子！</div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚫</span>
+        <div><span class="info-label">禁带</span> 打火机、超过1.3米自拍杆、自热饭和泡面</div>
+      </div>
+    </div>
+
+    <div class="info-section card">
+      <h3>🏙️ 周边联动（一日游推荐）</h3>
+      <div style="font-size:0.82rem; color:var(--ink-secondary); line-height:2;">
+        🏛️ 中国共产党历史展览馆（隔壁，可通逛）<br>
+        🔬 中国科技馆（步行可达，亲子推荐）<br>
+        🏺 中国考古博物馆<br>
+        👨‍🔬 中国科学家博物馆<br>
+        🏟️ 鸟巢 / 水立方<br>
+        🌳 奥林匹克森林公园
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-item active" data-page="home" onclick="switchPage('home')">
+    <span class="nav-icon">🏠</span>首页
+  </button>
+  <button class="nav-item" data-page="floors" onclick="switchPage('floors')">
+    <span class="nav-icon">🗺️</span>导览
+  </button>
+  <button class="nav-item" data-page="treasures" onclick="switchPage('treasures')">
+    <span class="nav-icon">💎</span>国宝
+  </button>
+  <button class="nav-item" data-page="quiz" onclick="switchPage('quiz')">
+    <span class="nav-icon">🎯</span>挑战
+  </button>
+  <button class="nav-item" data-page="info" onclick="switchPage('info')">
+    <span class="nav-icon">ℹ️</span>信息
+  </button>
+</nav>
+
+<script>
+// ===== DATA =====
+const quizQuestions = [
+  {
+    q: '中国工艺美术馆的"镇馆之宝"翡翠四大国宝位于哪个楼层？',
+    options: ['4层', '5层10展厅', '6层', '1层'],
+    answer: 1,
+    explain: '翡翠四大国宝位于5层"文脉华滋"基本陈列的10展厅正中央C位，是全馆最核心的展品区域。'
+  },
+  {
+    q: '翡翠国宝《岱岳奇观》上有一轮"红太阳"，它是怎么来的？',
+    options: ['后期涂上去的', '灯光打出来的', '翡翠原石上的天然红翡', '用红宝石镶嵌的'],
+    answer: 2,
+    explain: '玉雕大师巧妙利用了翡翠原石上天然的红色部分，将其雕琢成一轮红日，这是"俏色"工艺的经典运用。'
+  },
+  {
+    q: '《四海腾欢》九龙屏风是怎么制作的？',
+    options: ['用九块不同的翡翠拼接', '将一块翡翠剖成四片拼接', '用翡翠粉末压制成型', '在木板上贴翡翠薄片'],
+    answer: 1,
+    explain: '将整块翡翠原石剖成四片，然后拼接成九龙屏风。剖片极其惊险——只有一块原石，剖坏了就再也没有了！'
+  },
+  {
+    q: '中国工艺美术馆共有多少个工艺美术门类的馆藏？',
+    options: ['5个', '8个', '11个', '15个'],
+    answer: 2,
+    explain: '馆藏涵盖玉雕、石雕、竹木雕、牙角骨雕、织染绣、陶瓷、漆器漆艺、金属工艺、玻璃、唐卡及民族民间（综合）共11大门类。'
+  },
+  {
+    q: '以下哪个不是馆内的非遗手作体验项目？',
+    options: ['团扇制作', '古法制玉', '3D打印模型', '敦煌壁画临摹'],
+    answer: 2,
+    explain: '4楼活动中心提供团扇制作、凤翔泥塑、古法制玉、敦煌壁画临摹、掐丝珐琅等传统手工艺体验，3D打印不属于非遗项目。'
+  },
+  {
+    q: '推荐的最佳参观路线是什么？',
+    options: ['从1层往上一层一层逛', '坐直梯到6层从上往下逛', '先去5层再决定', '只逛1层和5层'],
+    answer: 1,
+    explain: '建议进馆后坐直梯直达6层，从上往下逐层逛（6F→5F→4F→1F），最后在1层喝咖啡、盖章，这样最省力高效。'
+  },
+  {
+    q: '馆内的盖章打卡点在哪里？',
+    options: ['6层展厅出口', '5层服务台', '1层文创店', '2层入口大厅'],
+    answer: 2,
+    explain: '1层文创店/服务台可盖章，免费章7枚，消费满30元可盖文物章约17枚，记得自带本子！'
+  },
+  {
+    q: '中国工艺美术馆的"姊妹馆"是哪座？',
+    options: ['故宫博物院', '中国共产党历史展览馆', '国家博物馆', '中国科技馆'],
+    answer: 1,
+    explain: '中国工艺美术馆与中国共产党历史展览馆位于同一院内，一次预约可以两馆通逛，非常划算！'
+  }
+];
+
+const craftTypes = [
+  {
+    id: 'jade',
+    name: '玉雕',
+    emoji: '💎',
+    content: `<p><strong>玉雕</strong>是中国最古老的雕刻品种之一，有"东方艺术明珠"之称。</p>
+<p style="margin-top:8px;"><strong>代表材质：</strong>翡翠、和田玉、独山玉、岫玉</p>
+<p style="margin-top:4px;"><strong>著名技法：</strong>圆雕、浮雕、透雕、俏色、套料、掏膛、活链</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>翡翠四大国宝、白玉五行塔</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>玉雕讲究"因材施艺"——根据玉料的形状、颜色、纹理来设计，每一件都是独一无二的。</span></div>`
+  },
+  {
+    id: 'ceramic',
+    name: '陶瓷',
+    emoji: '🏺',
+    content: `<p><strong>陶瓷</strong>是中国的伟大发明，英文"China"即来源于瓷器。</p>
+<p style="margin-top:8px;"><strong>主要类型：</strong>青瓷、白瓷、青花瓷、粉彩、唐三彩、紫砂</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>红楼十二钗瓷塑、历代名窑精品</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>青花瓷的蓝色颜料在元代以前来自波斯（今伊朗），叫"苏麻离青"，是古代丝绸之路贸易的见证。</span></div>`
+  },
+  {
+    id: 'lacquer',
+    name: '漆器',
+    emoji: '🪔',
+    content: `<p><strong>漆器</strong>是用天然大漆涂敷在器物表面制成的工艺品，已有7000多年历史。</p>
+<p style="margin-top:8px;"><strong>著名技法：</strong>雕漆、镶嵌、描金、螺钿、剔红</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>战国凤鸟莲花豆（2400余年历史！）</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>漆树汁液有毒，但干燥后完全无毒且极其坚固。一件精美雕漆作品可能需要涂上百层漆，耗时数年。</span></div>`
+  },
+  {
+    id: 'textile',
+    name: '织染绣',
+    emoji: '🧵',
+    content: `<p><strong>织染绣</strong>涵盖丝织、印染、刺绣三大类，中国是丝绸的故乡。</p>
+<p style="margin-top:8px;"><strong>代表品种：</strong>云锦、蜀锦、宋锦、苏绣、湘绣、粤绣、蜀绣</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>双面湘绣《望月》（正反两面不同画面！）</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>双面绣的神奇之处：同一块布料的正反两面绣出不同图案，而且看不到线头。秘诀是藏针——绣线在布料的经纬线之间穿行。</span></div>`
+  },
+  {
+    id: 'metal',
+    name: '金属工艺',
+    emoji: '🔔',
+    content: `<p><strong>金属工艺</strong>包括金、银、铜、铁等金属的铸造与装饰技艺。</p>
+<p style="margin-top:8px;"><strong>代表技艺：</strong>景泰蓝（掐丝珐琅）、金银细工、青铜铸造、铁画</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>银花丝白衣大士、景泰蓝精品</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>景泰蓝的"蓝"是指珐琅釉料。制作时先用细铜丝掐出图案轮廓，再填入各色珐琅，反复烧制、打磨，一件作品要经过几十道工序。</span></div>`
+  },
+  {
+    id: 'wood',
+    name: '竹木雕',
+    emoji: '🪵',
+    content: `<p><strong>竹木雕</strong>利用竹、木、根等天然材料雕刻成形。</p>
+<p style="margin-top:8px;"><strong>代表流派：</strong>东阳木雕、黄杨木雕、潮州木雕、留青竹刻</p>
+<p style="margin-top:4px;"><strong>馆内必看：</strong>竹编孔雀</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>竹编孔雀用极细的竹丝编织而成，每根竹丝只有头发丝粗细。竹子要先劈成篾、再拉成丝，光是备料就要花几个月。</span></div>`
+  },
+  {
+    id: 'ivory',
+    name: '牙角骨雕',
+    emoji: '🦷',
+    content: `<p><strong>牙角骨雕</strong>以象牙、犀角、牛角、兽骨等为材料进行雕刻。</p>
+<p style="margin-top:8px;"><strong>馆内必看：</strong>牙雕水仙花神、白水牛角雕虾</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>角雕虾的触须纤细如丝，在灯光下几乎透明。由于象牙贸易禁令，现代象牙雕刻已基本停止，馆内藏品为历史作品。</span></div>`
+  },
+  {
+    id: 'thangka',
+    name: '唐卡',
+    emoji: '🖼️',
+    content: `<p><strong>唐卡</strong>是藏传佛教的卷轴绘画，被称为"藏文化百科全书"。</p>
+<p style="margin-top:8px;"><strong>类型：</strong>彩绘唐卡、织锦唐卡、刺绣唐卡、贴花唐卡</p>
+<p style="margin-top:4px;"><strong>颜料特色：</strong>使用天然矿物和植物颜料，如金粉、珊瑚、绿松石</p>
+<div class="treasure-fact" style="margin-top:10px;"><span>💡</span><span>一幅大型唐卡的绘制可能需要数年时间。画师在作画前要举行宗教仪式，每一笔都蕴含着虔诚的信仰。</span></div>`
+  }
+];
+
+// ===== USER IDENTITY =====
+const currentUser = {
+  name: localStorage.getItem('craftMuseumUserName') || '',
+  emoji: localStorage.getItem('craftMuseumUserEmoji') || '🏛️',
+};
+
+// Personalized greeting
+function updateGreeting() {
+  if (currentUser.name) {
+    const hero = document.querySelector('.hero h2');
+    if (hero) {
+      hero.innerHTML = `${currentUser.emoji} ${currentUser.name}<br>今天的非遗探索之旅`;
+    }
+  }
+}
+
+const treasuresOfDay = [
+  { title: '岱岳奇观', desc: '368公斤翡翠雕成的泰山全景，天然红翡化作一轮红日', emoji: '⛰️' },
+  { title: '群芳揽胜', desc: '中国玉器史上最大的花卉作品，高难度掏膛技艺的极致', emoji: '🌸' },
+  { title: '含香聚瑞', desc: '套料工艺的巅峰——从一块翡翠中取出内芯，内芯再做成小件', emoji: '🏺' },
+  { title: '四海腾欢', desc: '一块翡翠剖成四片拼接的九龙屏风，剖坏了就再也没有了', emoji: '🐉' },
+  { title: '白玉五行塔', desc: '440条玉链连接五座分塔，镂雕登峰造极', emoji: '🗼' },
+  { title: '凤鸟莲花豆', desc: '战国漆雕精品，距今2400余年，漆器艺术的活化石', emoji: '🪷' },
+  { title: '双面湘绣《望月》', desc: '同一块布料正反两面绣出不同画面，看不到一根线头', emoji: '🌙' }
+];
+
+// ===== STATE =====
+let quizStarted = false;
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let darkMode = false;
+
+// ===== PAGE SWITCHING =====
+function switchPage(pageName) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageName);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItem = document.querySelector(`.nav-item[data-page="${pageName}"]`);
+  if (navItem) navItem.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (pageName === 'quiz' && !quizStarted) initQuiz();
+}
+
+// ===== FLOOR TOGGLE =====
+function toggleFloor(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+function filterFloors() {
+  const query = document.getElementById('floorSearch').value.toLowerCase();
+  document.querySelectorAll('.floor-card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(query) ? '' : 'none';
+  });
+}
+
+// ===== QUIZ =====
+function initQuiz() {
+  quizStarted = true;
+  quizIndex = 0;
+  quizScore = 0;
+  quizAnswered = false;
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  if (quizIndex >= quizQuestions.length) {
+    showQuizResult();
+    return;
+  }
+  const q = quizQuestions[quizIndex];
+  const progress = Math.round((quizIndex / quizQuestions.length) * 100);
+  quizAnswered = false;
+
+  container.innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+        <div class="quiz-progress-text">${quizIndex + 1}/${quizQuestions.length}</div>
+      </div>
+      <div class="quiz-question">${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((o, i) => `
+          <button class="quiz-option" onclick="answerQuiz(${i})">${o}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+  `;
+}
+
+function answerQuiz(choice) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIndex];
+  const isCorrect = choice === q.answer;
+  if (isCorrect) quizScore++;
+
+  const options = document.querySelectorAll('.quiz-option');
+  options.forEach((o, i) => {
+    o.disabled = true;
+    if (i === q.answer) o.classList.add('correct');
+    if (i === choice && !isCorrect) o.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = (isCorrect ? '✅ 回答正确！' : '❌ 答错了') + '<br>' + q.explain;
+
+  setTimeout(() => {
+    quizIndex++;
+    renderQuiz();
+  }, 2000);
+}
+
+function showQuizResult() {
+  const container = document.getElementById('quizContainer');
+  const total = quizQuestions.length;
+  const stars = quizScore >= total ? '🌟🌟🌟🌟🌟' :
+                quizScore >= total * 0.8 ? '🌟🌟🌟🌟' :
+                quizScore >= total * 0.6 ? '🌟🌟🌟' :
+                quizScore >= total * 0.4 ? '🌟🌟' : '🌟';
+
+  let title, desc;
+  if (quizScore >= total) { title = '非遗大师'; desc = '太厉害了！你对中国工艺美术了如指掌！'; }
+  else if (quizScore >= total * 0.7) { title = '工艺达人'; desc = '非常棒！你对传统工艺很有研究！'; }
+  else if (quizScore >= total * 0.5) { title = '文化爱好者'; desc = '不错哦，继续探索你会发现更多精彩！'; }
+  else { title = '探索新手'; desc = '没关系，正好趁这次参观好好长知识吧！'; }
+
+  const badgeData = [
+    { emoji: '💎', name: '翡翠猎人', earned: quizScore >= 2 },
+    { emoji: '🏛️', name: '博物馆常客', earned: quizScore >= 4 },
+    { emoji: '🎨', name: '非遗守护者', earned: quizScore >= 6 },
+    { emoji: '🦉', name: '文化猫头鹰', earned: quizScore >= total * 0.7 },
+    { emoji: '🏆', name: '工艺大师', earned: quizScore >= total },
+    { emoji: '⭐', name: '满分王者', earned: quizScore === total },
+  ];
+
+  container.innerHTML = `
+    <div class="quiz-result quiz-card">
+      <div style="font-size:0.85rem; color:var(--ink-muted); margin-bottom:8px;">🏆 ${title}</div>
+      <div class="score">${quizScore}<span style="font-size:1.2rem; color:var(--ink-muted);">/${total}</span></div>
+      <div class="stars">${stars}</div>
+      <p style="color:var(--ink-secondary); margin-bottom:16px;">${desc}</p>
+      <div class="badge-grid">
+        ${badgeData.map(b => `
+          <div class="badge-item${b.earned ? ' earned' : ''}">
+            <div class="badge-emoji">${b.emoji}</div>
+            <div class="badge-name">${b.name}</div>
+            <div style="font-size:0.6rem; color:var(--ink-muted);">${b.earned ? '✅ 已获得' : '🔒'}</div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary" onclick="initQuiz()" style="margin-top:18px;">🔄 再来一次</button>
+    </div>
+  `;
+}
+
+// ===== CRAFT ENCYCLOPEDIA =====
+function renderCraftTabs() {
+  const tabsContainer = document.getElementById('craftTabs');
+  const contentsContainer = document.getElementById('craftContents');
+
+  tabsContainer.innerHTML = craftTypes.map((c, i) =>
+    `<button class="craft-tab${i === 0 ? ' active' : ''}" onclick="switchCraft('${c.id}', this)">${c.emoji} ${c.name}</button>`
+  ).join('');
+
+  contentsContainer.innerHTML = craftTypes.map((c, i) =>
+    `<div class="craft-content${i === 0 ? ' active' : ''}" id="craft-${c.id}">
+      <div class="card">
+        <div style="font-size:2.5rem; text-align:center; margin-bottom:8px;">${c.emoji}</div>
+        <h3 style="text-align:center; font-size:1.1rem; margin-bottom:12px;">${c.name}</h3>
+        ${c.content}
+      </div>
+    </div>`
+  ).join('');
+}
+
+function switchCraft(id, tabEl) {
+  document.querySelectorAll('.craft-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  document.querySelectorAll('.craft-content').forEach(c => c.classList.remove('active'));
+  const content = document.getElementById('craft-' + id);
+  if (content) content.classList.add('active');
+}
+
+// ===== TREASURE OF THE DAY =====
+function setTreasureOfDay() {
+  const day = new Date().getDate();
+  const treasure = treasuresOfDay[day % treasuresOfDay.length];
+  document.getElementById('totd').innerHTML = `
+    <div class="totd-label">🌟 今日推荐国宝</div>
+    <div class="totd-title">${treasure.emoji} ${treasure.title}</div>
+    <div class="totd-desc">${treasure.desc}</div>
+    <button class="btn btn-gold" onclick="switchPage('treasures')">查看详情 →</button>
+  `;
+}
+
+// ===== DARK MODE =====
+function toggleDark() {
+  darkMode = !darkMode;
+  document.body.classList.toggle('dark', darkMode);
+  document.getElementById('btnDark').textContent = darkMode ? '☀️' : '🌓';
+  localStorage.setItem('craftMuseumDark', darkMode ? '1' : '0');
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ===== SHARE =====
+function shareApp() {
+  const url = window.location.href;
+  const text = '🏛️ 中国工艺美术馆 · 家庭导游小程序\n一起探索非遗之美，认识翡翠四大国宝！';
+  if (navigator.share) {
+    navigator.share({ title: '中国工艺美术馆 · 家庭导游', text: text, url: url })
+      .catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text + '\n' + url).then(() => {
+      showToast('📋 已复制分享内容，发给家人吧！');
+    }).catch(() => {
+      showToast('📋 长按页面链接分享给家人吧');
+    });
+  }
+}
+
+// ===== INIT =====
+function init() {
+  // Restore dark mode
+  if (localStorage.getItem('craftMuseumDark') === '1') {
+    darkMode = true;
+    document.body.classList.add('dark');
+    document.getElementById('btnDark').textContent = '☀️';
+  }
+
+  updateGreeting();
+  setTreasureOfDay();
+  renderCraftTabs();
+
+  // Set user avatar button
+  const btnUser = document.getElementById('btnUser');
+  if (btnUser && currentUser.emoji) {
+    btnUser.textContent = currentUser.emoji;
+  }
+
+  // Hash-based navigation (from card.html)
+  const hash = window.location.hash.replace('#', '');
+  const validPages = ['home', 'floors', 'treasures', 'quiz', 'crafts', 'info'];
+  if (hash && validPages.includes(hash)) {
+    switchPage(hash);
+  }
+
+  // Event listeners
+  document.getElementById('btnDark').addEventListener('click', toggleDark);
+  document.getElementById('btnShare').addEventListener('click', shareApp);
+
+  // Keyboard shortcut
+  document.addEventListener('keydown', e => {
+    if (e.key === 'd' && e.metaKey) { e.preventDefault(); toggleDark(); }
+    if (e.key === '1') switchPage('home');
+    if (e.key === '2') switchPage('floors');
+    if (e.key === '3') switchPage('treasures');
+    if (e.key === '4') switchPage('quiz');
+    if (e.key === '5') switchPage('info');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+// Handle floor search clear
+document.getElementById('floorSearch')?.addEventListener('input', filterFloors);
+
+// ===== SERVICE WORKER REGISTRATION =====
+if ('serviceWorker' in navigator) {
+  // Could register a SW for offline caching, but for a single HTML file
+  // the browser's normal caching is sufficient for one visit
+}
+</script>
+
+</body>
+</html>
